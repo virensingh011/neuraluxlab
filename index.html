@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#07110f" />
+    <title>AstraForge Nexus | Viren Singh</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="fieldCanvas" aria-hidden="true"></canvas>
+
+    <main class="shell" id="appShell">
+      <section class="auth-screen" id="authScreen">
+        <div class="auth-visual" aria-hidden="true">
+          <div class="reactor">
+            <span></span><span></span><span></span><span></span>
+            <div class="reactor-core">AF</div>
+          </div>
+          <div class="orbit orbit-a"></div>
+          <div class="orbit orbit-b"></div>
+          <div class="orbit orbit-c"></div>
+        </div>
+
+        <div class="auth-panel">
+          <div class="brand-mark">
+            <div class="brand-glyph">A</div>
+            <div>
+              <p>Viren Singh Presents</p>
+              <h1>AstraForge Nexus</h1>
+            </div>
+          </div>
+          <p class="auth-copy">
+            A private browser-based research lab with simulations, self notes, source mapping, and animated command systems.
+          </p>
+
+          <form id="loginForm" class="login-form">
+            <label>
+              Username
+              <input id="usernameInput" autocomplete="username" placeholder="viren" required />
+            </label>
+            <label>
+              Password
+              <input id="passwordInput" type="password" autocomplete="current-password" placeholder="nexus2026" required />
+            </label>
+            <button class="primary-action" type="submit">
+              <span>Enter Lab</span>
+              <i>→</i>
+            </button>
+            <p class="hint">Demo login: <strong>viren</strong> / <strong>nexus2026</strong></p>
+            <p class="auth-error" id="authError" role="alert"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="lab-screen is-hidden" id="labScreen">
+        <header class="topbar">
+          <div class="brand-compact">
+            <div class="brand-glyph small">A</div>
+            <div>
+              <strong>AstraForge Nexus</strong>
+              <span>Owner: Viren Singh</span>
+            </div>
+          </div>
+          <div class="status-strip" aria-label="System status">
+            <span><b id="clock">00:00:00</b> IST</span>
+            <span>Sync <b id="syncScore">98%</b></span>
+            <span>Mode <b id="labMode">Research</b></span>
+          </div>
+          <button class="ghost-action" id="logoutButton" type="button">Logout</button>
+        </header>
+
+        <nav class="rail" aria-label="Lab modules">
+          <button class="rail-button active" data-view="overview" title="Overview">⌁<span>Overview</span></button>
+          <button class="rail-button" data-view="research" title="Research">⌕<span>Research</span></button>
+          <button class="rail-button" data-view="notes" title="Self Notes">✎<span>Notes</span></button>
+          <button class="rail-button" data-view="simulator" title="Simulator">◈<span>Simulator</span></button>
+        </nav>
+
+        <div class="workspace">
+          <section class="view active" id="overviewView">
+            <div class="hero-grid">
+              <div class="mission-panel">
+                <p class="eyebrow">Laboratory Operating System</p>
+                <h2>Build, research, model, and save thinking inside one encrypted-feeling browser lab.</h2>
+                <div class="mission-actions">
+                  <button class="primary-action" data-jump="research" type="button">Start Research</button>
+                  <button class="secondary-action" data-jump="notes" type="button">Open Notes</button>
+                </div>
+              </div>
+              <div class="holo-panel">
+                <canvas id="reactorCanvas" width="820" height="520"></canvas>
+                <div class="holo-readout">
+                  <span>Quantum Mesh</span>
+                  <strong id="reactorPower">73.4%</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="metric-grid">
+              <article class="metric"><span>Research Items</span><strong id="metricResearch">0</strong><em>indexed</em></article>
+              <article class="metric"><span>Self Notes</span><strong id="metricNotes">0</strong><em>stored locally</em></article>
+              <article class="metric"><span>Simulation Load</span><strong id="metricLoad">42%</strong><em>live model</em></article>
+              <article class="metric"><span>Focus Streak</span><strong id="metricStreak">1</strong><em>session</em></article>
+            </div>
+
+            <section class="console-panel">
+              <div class="panel-title">
+                <h3>Live Lab Console</h3>
+                <button id="pulseButton" type="button">Pulse System</button>
+              </div>
+              <div class="console-lines" id="consoleLines"></div>
+            </section>
+          </section>
+
+          <section class="view" id="researchView">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Research Matrix</p>
+                <h2>Search ideas, save findings, and map related concepts.</h2>
+              </div>
+              <button class="secondary-action" id="saveResearchButton" type="button">Save Selected</button>
+            </div>
+
+            <div class="research-layout">
+              <aside class="query-panel">
+                <label>
+                  Research Query
+                  <input id="researchInput" placeholder="AI chip architecture, quantum sensors..." />
+                </label>
+                <div class="chip-row" id="topicChips"></div>
+                <label>
+                  Depth
+                  <input id="depthSlider" type="range" min="1" max="5" value="3" />
+                </label>
+                <button class="primary-action full" id="runResearchButton" type="button">Run Research Scan</button>
+                <div class="saved-block">
+                  <h3>Saved Findings</h3>
+                  <div id="savedResearchList"></div>
+                </div>
+              </aside>
+
+              <div class="results-panel">
+                <canvas id="graphCanvas" width="900" height="420"></canvas>
+                <div class="result-list" id="resultList"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="view" id="notesView">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Self Note Vault</p>
+                <h2>Capture private project thoughts, lab observations, and research decisions.</h2>
+              </div>
+              <button class="primary-action" id="newNoteButton" type="button">New Note</button>
+            </div>
+
+            <div class="notes-layout">
+              <aside class="notes-list" id="notesList"></aside>
+              <form class="editor-panel" id="noteForm">
+                <input id="noteTitle" placeholder="Note title" />
+                <textarea id="noteBody" placeholder="Write your self note here..."></textarea>
+                <div class="editor-tools">
+                  <select id="noteTag">
+                    <option>Research</option>
+                    <option>Prototype</option>
+                    <option>Idea</option>
+                    <option>Learning</option>
+                    <option>Important</option>
+                  </select>
+                  <button class="secondary-action" id="deleteNoteButton" type="button">Delete</button>
+                  <button class="primary-action" type="submit">Save Note</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <section class="view" id="simulatorView">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Adaptive Systems Simulator</p>
+                <h2>Experiment with a live network model and watch the behavior shift instantly.</h2>
+              </div>
+              <button class="secondary-action" id="randomizeButton" type="button">Randomize</button>
+            </div>
+
+            <div class="sim-layout">
+              <div class="sim-stage">
+                <canvas id="simCanvas" width="1000" height="620"></canvas>
+              </div>
+              <aside class="control-panel">
+                <label>Energy <input id="energyControl" type="range" min="10" max="100" value="64" /></label>
+                <label>Gravity <input id="gravityControl" type="range" min="0" max="100" value="34" /></label>
+                <label>Complexity <input id="complexityControl" type="range" min="8" max="80" value="36" /></label>
+                <label>Signal Noise <input id="noiseControl" type="range" min="0" max="100" value="22" /></label>
+                <div class="sim-stats" id="simStats"></div>
+              </aside>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
